@@ -4,10 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Serene Homestay | Farmstay Near Badami, Karnataka</title>
-<meta name="description" content="A farmland homestay in Hirenasabi, near Badami. Rooms with attached bathrooms, bonfire evenings, and easy reach of the Badami Caves, Pattadakal & Aihole. Book directly or via Booking.com, Agoda & Wego.">
+<meta name="description" content="Farmland homestay in Hirenasabi, 20 minutes from Badami. Rooms with attached bathrooms, bonfire evenings, and easy trips to Badami Caves, Pattadakal and Aihole.">
+<link rel="canonical" href="https://serenehomestay.org/">
+<link rel="icon" href="logo.jpg">
+<meta name="theme-color" content="#2C7873">
+
+<!-- Link previews (WhatsApp, Facebook, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serene Homestay">
+<meta property="og:title" content="Serene Homestay | Farmstay Near Badami, Karnataka">
+<meta property="og:description" content="Slow mornings, open fields and bonfire evenings, 20 minutes from the Badami Caves.">
+<meta property="og:url" content="https://serenehomestay.org/">
+<meta property="og:image" content="https://serenehomestay.org/photos/hero-garden.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "name": "Serene Homestay",
+  "url": "https://serenehomestay.org/",
+  "image": "https://serenehomestay.org/main.jpg",
+  "logo": "https://serenehomestay.org/logo.jpg",
+  "telephone": "+91 73382 16616",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Cholachguda Road, Hirenasabi",
+    "addressLocality": "Badami",
+    "addressRegion": "Karnataka",
+    "postalCode": "587114",
+    "addressCountry": "IN"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 15.8829684, "longitude": 75.7355743 },
+  "checkinTime": "12:00",
+  "checkoutTime": "10:00",
+  "petsAllowed": true,
+  "numberOfRooms": 5,
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Free parking", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Attached bathrooms", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Pet friendly", "value": true }
+  ],
+  "sameAs": ["https://www.instagram.com/serenehomestay/"]
+}
+</script>
+
+<link rel="preload" as="image" href="photos/hero-garden.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
     --bg:#FBF8F2;
@@ -17,19 +63,22 @@
     --accent:#2C7873;
     --accent-dark:#1F5C58;
     --accent-soft:#DCEEEC;
+    --sand:#B5553C;
     --line:rgba(46,42,34,0.12);
     --radius:8px;
+    --shadow-3d:0 1px 2px rgba(46,42,34,.06), 0 8px 18px rgba(46,42,34,.08), 0 22px 40px -12px rgba(46,42,34,.18);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; scroll-padding-top:80px;}
   body{
     background:var(--bg); color:var(--ink);
     font-family:'Inter',sans-serif; font-size:16px; line-height:1.65;
-    -webkit-font-smoothing:antialiased;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
   img{max-width:100%; display:block;}
   a{color:inherit; text-decoration:none;}
-  h1,h2,h3{font-family:'Fraunces',serif; font-weight:600; line-height:1.15;}
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;}
+  h1,h2,h3,h4{font-family:'Fraunces',serif; font-weight:600; line-height:1.15;}
   em{font-style:italic; color:var(--accent);}
   .wrap{max-width:1160px; margin:0 auto; padding:0 6vw;}
   section{padding:5.5rem 0;}
@@ -45,101 +94,175 @@
     font-weight:600; font-size:0.94rem; padding:0.85rem 1.5rem;
     border-radius:var(--radius); transition:all .2s ease; border:1px solid transparent;
   }
-  .btn-solid{background:var(--accent); color:#fff;}
-  .btn-solid:hover{background:var(--accent-dark);}
-  .btn-line{border-color:var(--ink); color:var(--ink);}
+  .btn-solid{background:var(--accent); color:#fff; box-shadow:0 4px 0 var(--accent-dark), 0 10px 20px -6px rgba(31,92,88,.5);}
+  .btn-solid:hover{background:var(--accent-dark); transform:translateY(-2px); box-shadow:0 6px 0 #164441, 0 14px 24px -8px rgba(31,92,88,.55);}
+  .btn-solid:active{transform:translateY(3px); box-shadow:0 1px 0 var(--accent-dark), 0 4px 10px -4px rgba(31,92,88,.5);}
+  .btn-line{border-color:var(--ink); color:var(--ink); background:rgba(255,255,255,.92);}
   .btn-line:hover{background:var(--ink); color:#fff;}
 
   /* NAV */
-  header{position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(251,248,242,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  header{position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(251,248,242,0.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
   .nav{max-width:1160px; margin:0 auto; padding:0 6vw; height:72px; display:flex; align-items:center; justify-content:space-between;}
   .brand{display:flex; align-items:center; gap:0.6rem; font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem;}
   .brand img{width:32px; height:32px; border-radius:50%; object-fit:cover;}
+  .brand .accent{color:var(--accent);}
   .navlinks{display:flex; gap:1.9rem; font-size:0.92rem; font-weight:500;}
   .navlinks a:hover{color:var(--accent);}
   .navcta{background:var(--accent); color:#fff; padding:0.6rem 1.15rem; border-radius:var(--radius); font-size:0.88rem; font-weight:600;}
   .navcta:hover{background:var(--accent-dark);}
-  .navtoggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer;}
-  .navtoggle span{width:22px; height:2px; background:var(--ink);}
+  .navtoggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:10px; margin-right:-10px;}
+  .navtoggle span{width:22px; height:2px; background:var(--ink); transition:transform .2s ease, opacity .2s ease;}
+  .navtoggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .navtoggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .navtoggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
   @media(max-width:840px){ .navlinks{display:none;} .navcta{display:none;} .navtoggle{display:flex;} }
-  .mobilenav{display:none; flex-direction:column; position:fixed; top:72px; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); padding:1.4rem 6vw; gap:1rem; z-index:99;}
+  .mobilenav{display:none; flex-direction:column; position:fixed; top:72px; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); padding:1.4rem 6vw; gap:1rem; z-index:99; box-shadow:0 18px 30px -18px rgba(0,0,0,.25);}
   .mobilenav.open{display:flex;}
+  .mobilenav .navcta{display:block; text-align:center; padding:0.8rem; margin-top:0.4rem;}
 
-  /* HERO */
-  /* GALLERY MARQUEE */
-  .gallery-section{overflow:hidden; padding:5rem 0;}
-  .marquee-row{display:flex; overflow:hidden; margin-bottom:0.6rem; -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);}
-  .marquee-track{display:flex; gap:0.6rem; flex-shrink:0; animation:scrollLeft 55s linear infinite;}
-  .marquee-row.reverse .marquee-track{animation:scrollRight 55s linear infinite;}
-  .marquee-track img{height:220px; width:300px; object-fit:cover; border-radius:var(--radius); flex-shrink:0;}
-  .marquee-row:hover .marquee-track{animation-play-state:paused;}
-  @keyframes scrollLeft{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
-  @keyframes scrollRight{ from{transform:translateX(-50%);} to{transform:translateX(0);} }
-  @media(max-width:700px){ .marquee-track img{height:150px; width:200px;} }
-  @media (prefers-reduced-motion: reduce){ .marquee-track{animation:none;} }
-
-  .hero{padding-top:130px; padding-bottom:3rem; text-align:center;}
-  .hero-brand{
-    display:flex; align-items:center; justify-content:center; gap:0.9rem;
-    margin-bottom:1.6rem;
+  /* HERO: real photo of Bhutanatha temple with 3D parallax depth */
+  .hero{position:relative;}
+  .hero-stage{
+    position:relative; overflow:hidden; text-align:center;
+    padding:108px 0 0; min-height:max(100vh, 780px); background:#7A8C9E; display:flex; flex-direction:column;
   }
+  .hero-photo{position:absolute; inset:-3%; z-index:0;}
+  .hero-photo img{
+    width:100%; height:100%; object-fit:cover; object-position:50% 62%;
+    transform:perspective(1200px) translate3d(var(--px,0px), calc(var(--py,0px) + var(--sy,0px)), 0) scale(var(--zoom,1.04)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transition:transform .25s ease-out; will-change:transform;
+  }
+  @media(max-width:700px){ .hero-photo img{object-position:58% 60%;} }
+  html.js .hero-photo img{animation:heroIn 2.4s cubic-bezier(.2,.7,.2,1) both;}
+  @keyframes heroIn{from{opacity:0; transform:scale(1.22);} to{opacity:1;}}
+  .hero-stage::after{ /* keeps the text readable over the photo */
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(14,22,30,.70) 0%, rgba(14,22,30,.55) 35%, rgba(14,22,30,.25) 58%, rgba(14,22,30,.05) 72%, rgba(14,22,30,.40) 100%);
+  }
+  .attraction-photo{margin:1.4rem 0 0; border-radius:12px; overflow:hidden; position:relative; box-shadow:var(--shadow-3d);}
+  .attraction-photo img{width:100%; height:240px; object-fit:cover; background:#C9B49A;}
+  .attraction-photo figcaption{position:absolute; left:0; right:0; bottom:0; padding:1.6rem 0.9rem 0.6rem; color:#fff; font-size:0.86rem; font-weight:600; background:linear-gradient(transparent, rgba(0,0,0,.6));}
+  .attraction-photo figcaption small{display:block; font-weight:400; font-size:0.68rem; opacity:.9;}
+  .attraction-photo figcaption a{text-decoration:underline;}
+  .hero-content{position:relative; z-index:1; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:2rem; padding-bottom:7.5rem; perspective:1200px;}
+  /* Text floats on its own depth layer above the photo */
+  .hero-card{
+    max-width:720px; width:100%; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.45);
+    transform:translate3d(var(--ctx,0px), var(--cty,0px), 0); transition:transform .25s ease-out;
+  }
+  .hero-bottom{display:flex; flex-direction:column; align-items:center; gap:1.2rem; transform:translate3d(var(--ctx,0px), var(--cty,0px), 0); transition:transform .25s ease-out;}
+  .hero-brand{display:flex; align-items:center; justify-content:center; gap:0.9rem; margin-bottom:1.1rem;}
   .hero-brand img{
-    width:76px; height:76px; border-radius:50%; object-fit:cover;
+    width:60px; height:60px; border-radius:50%; object-fit:cover;
     border:2px solid var(--accent-soft); box-shadow:0 4px 14px rgba(0,0,0,0.08);
   }
-  .hero-brand span{
-    font-family:'Fraunces',serif; font-weight:600; font-size:2.8rem; color:var(--ink);
-    letter-spacing:-0.01em;
+  .hero-brand .hb-name{
+    font-family:'Fraunces',serif; font-weight:600; font-size:2.6rem; color:#fff; letter-spacing:-0.01em;
+    text-shadow:0 1px 0 rgba(0,0,0,.25), 0 2px 0 rgba(0,0,0,.2), 0 3px 0 rgba(0,0,0,.15), 0 10px 22px rgba(0,0,0,.45);
   }
+  .hero-brand .hb-name .accent{color:#BDE7E2;}
   @media(max-width:560px){
     .hero-brand img{width:50px; height:50px;}
-    .hero-brand span{font-size:2.1rem;}
+    .hero-brand .hb-name{font-size:2.1rem;}
   }
   .hero-badge{
     display:inline-flex; align-items:center; gap:0.4em; background:var(--accent-soft); color:var(--accent-dark);
-    font-size:0.82rem; font-weight:600; padding:0.5rem 1rem; border-radius:30px; margin-bottom:1.6rem;
+    font-size:0.82rem; font-weight:600; padding:0.5rem 1rem; border-radius:30px; margin-bottom:1.1rem;
   }
-  .hero h1{font-size:clamp(1.5rem,2.6vw,2rem); font-weight:500; max-width:16ch; margin:0 auto 1.2rem;}
-  .hero-sub{max-width:46ch; margin:0 auto 2rem; color:var(--ink-soft); font-size:1.08rem;}
-  .hero-actions{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:2.8rem;}
-  .hero-pills{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:3rem;}
+  .hero h1{font-size:clamp(1.5rem,2.6vw,2rem); font-weight:500; max-width:24ch; margin:0 auto 1.2rem;}
+  .hero-sub{max-width:46ch; margin:0 auto; color:rgba(255,255,255,.95); font-size:1.05rem;}
+  .hero h1 em{color:#BDE7E2;}
+  .hero-badge{text-shadow:none;}
+  .hero-actions{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;}
+  .hero-pills{display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;}
   .pill{
-    display:flex; align-items:center; gap:0.5em; background:var(--card); border:1px solid var(--line);
-    padding:0.7rem 1.2rem; border-radius:30px; font-size:0.88rem; font-weight:500;
+    display:flex; align-items:center; gap:0.5em; background:rgba(255,255,255,.88); border:1px solid var(--line);
+    padding:0.7rem 1.2rem; border-radius:30px; font-size:0.88rem; font-weight:500; box-shadow:0 6px 16px -8px rgba(46,42,34,.3);
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
   }
-  .hero-gallery{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:0.6rem; max-width:1100px; margin:0 auto;}
-  .hero-gallery img{width:100%; height:340px; object-fit:cover; border-radius:var(--radius);}
-  .hero-gallery .stack{display:grid; grid-template-rows:1fr 1fr; gap:0.6rem;}
-  .hero-gallery .stack img{height:167px;}
-  .room-slideshow{position:relative; width:100%; height:167px; border-radius:var(--radius); overflow:hidden;}
+  @media(max-width:560px){ .hero-content{padding-bottom:5.5rem;} .pill{padding:0.55rem 0.95rem; font-size:0.82rem;} }
+
+  /* Hero photos: angled 3D spread */
+  .hero-gallery-wrap{position:relative; z-index:2; margin-top:-4.5rem; perspective:1600px;}
+  .hero-gallery3d{
+    display:grid; grid-template-columns:1fr 1.35fr 1fr; gap:0.9rem; max-width:1100px; margin:0 auto;
+    transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .hg-panel{transform-style:preserve-3d; transition:transform .6s cubic-bezier(.2,.7,.2,1);}
+  .hg-panel img, .room-slideshow{border-radius:12px; box-shadow:var(--shadow-3d);}
+  .hg-panel > img{width:100%; height:340px; object-fit:cover; background:#E9E1D3;}
+  .hg-left{transform:rotateY(16deg) translateZ(-30px); transform-origin:right center;}
+  .hg-right{transform:rotateY(-16deg) translateZ(-30px); transform-origin:left center;}
+  .hg-center{transform:translateZ(40px);}
+  .hg-right{display:grid; grid-template-rows:1fr 1fr; gap:0.9rem;}
+  .hg-right > img{height:165px;}
+  .room-slideshow{position:relative; width:100%; height:165px; overflow:hidden; background:#E9E1D3;}
   .room-slideshow img{
     position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover;
-    opacity:0; transition:opacity 1s ease; border-radius:0;
+    opacity:0; transition:opacity 1s ease;
   }
   .room-slideshow img.active{opacity:1;}
   @media(max-width:800px){
-    .hero-gallery{grid-template-columns:1fr;}
-    .hero-gallery img{height:220px;}
-    .hero-gallery .stack{grid-template-columns:1fr 1fr; grid-template-rows:none;}
-    .hero-gallery .stack img{height:150px;}
-    .room-slideshow{height:150px;}
+    .hero-gallery-wrap{margin-top:-3.5rem;}
+    .hero-gallery3d{grid-template-columns:1fr 1fr; gap:0.6rem;}
+    .hg-center{grid-column:1 / -1; grid-row:1; transform:none;}
+    .hg-left{transform:rotateY(8deg); }
+    .hg-right{transform:rotateY(-8deg); grid-template-rows:none; grid-template-columns:1fr; gap:0.6rem;}
+    .hg-panel > img{height:230px;}
+    .hg-left > img{height:100%; min-height:200px;}
+    .hg-right > img, .room-slideshow{height:96px;}
+  }
+
+  /* GALLERY: 3D photo ring */
+  .gallery-section{overflow:hidden; padding:5.5rem 0 4.5rem;}
+  .ring-stage{
+    position:relative; height:370px; perspective:1700px; perspective-origin:50% 40%;
+    touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none;
+  }
+  .ring-stage:active{cursor:grabbing;}
+  .ring{position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d;}
+  .ring-item{
+    --w:280px; --h:200px;
+    position:absolute; width:var(--w); height:var(--h); left:calc(var(--w) / -2); top:calc(var(--h) / -2);
+    border-radius:12px; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    box-shadow:0 18px 30px -14px rgba(46,42,34,.45); background:#E9E1D3;
+  }
+  .ring-item img{width:100%; height:100%; object-fit:cover; pointer-events:none;}
+  .ring-floor{
+    position:absolute; left:50%; top:78%; width:900px; height:120px; transform:translateX(-50%);
+    background:radial-gradient(ellipse at center, rgba(46,42,34,.18), transparent 65%); pointer-events:none;
+  }
+  .ring-controls{display:flex; justify-content:center; align-items:center; gap:1rem; margin-top:0.4rem;}
+  .ring-btn{
+    width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--card); cursor:pointer;
+    font-size:1.1rem; color:var(--ink); box-shadow:0 4px 0 #E3DACB, 0 10px 18px -10px rgba(0,0,0,.3); transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .ring-btn:hover{color:var(--accent);}
+  .ring-btn:active{transform:translateY(3px); box-shadow:0 1px 0 #E3DACB;}
+  .ring-hint{font-size:0.82rem; color:var(--ink-soft);}
+  @media(max-width:700px){
+    .ring-stage{height:220px; perspective:1000px;}
+    .ring-item{--w:180px; --h:130px;}
   }
 
   /* ABOUT */
-  .about-box{
-    display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4rem;
-  }
+  .about-box{display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4rem;}
   .about-copy p{color:var(--ink-soft); margin-bottom:1.1rem; max-width:50ch;}
   .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.4rem 0;}
-  .stat-row div{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:0.9rem 1rem; text-align:center;}
+  .stat-row div{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:0.9rem 1rem; text-align:center; box-shadow:var(--shadow-3d);}
   .stat-row div span{display:block; font-family:'Fraunces',serif; font-size:1.7rem; font-weight:600; color:var(--accent);}
   .stat-row div small{font-size:0.76rem; color:var(--ink-soft);}
   .quote{
     border-left:3px solid var(--accent); padding-left:1.2rem; font-family:'Fraunces',serif;
     font-style:italic; font-size:1.15rem; color:var(--ink); margin:1.8rem 0 0; max-width:44ch;
   }
-  .about-tags{display:flex; gap:1rem; flex-wrap:wrap;}
-  .about-img img{width:100%; border-radius:var(--radius); display:block;}
+  .about-img{position:relative; perspective:1200px;}
+  .about-img .plate{
+    position:absolute; inset:8% -4% -6% 10%; border-radius:16px; background:var(--accent-soft);
+    transform:translate3d(0, var(--plx, 0px), 0); transition:transform .1s linear;
+  }
+  .about-img .plate.two{inset:-5% 14% 20% -5%; background:#F1E1C9; transform:translate3d(0, calc(var(--plx, 0px) * -0.6), 0);}
+  .about-img img{position:relative; width:100%; border-radius:14px; display:block; box-shadow:var(--shadow-3d); background:#E9E1D3;}
   @media(max-width:900px){
     .about-box{grid-template-columns:1fr; gap:2.5rem;}
     .stat-row{gap:0.8rem;}
@@ -149,10 +272,10 @@
   .rooms{background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
   .rooms-head{text-align:center; max-width:44ch; margin:0 auto 3rem;}
   .room-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1.6rem;}
-  .room-card{border:1px solid var(--line); border-radius:var(--radius); padding:1.9rem; position:relative; background:var(--bg);}
+  .room-card{border:1px solid var(--line); border-radius:12px; padding:1.9rem; position:relative; background:var(--bg); box-shadow:var(--shadow-3d);}
   .room-badge{
     position:absolute; top:-12px; left:1.6rem; background:var(--accent); color:#fff;
-    font-size:0.72rem; font-weight:600; padding:0.3rem 0.8rem; border-radius:20px;
+    font-size:0.72rem; font-weight:600; padding:0.3rem 0.8rem; border-radius:20px; box-shadow:0 6px 12px -4px rgba(31,92,88,.5);
   }
   .room-card h3{font-size:1.3rem; margin-bottom:0.9rem;}
   .room-card ul{list-style:none; margin-bottom:1.4rem;}
@@ -160,40 +283,54 @@
   .room-card li:last-child{border-bottom:none;}
   .room-card li::before{content:"—"; color:var(--accent);}
   .book-via{font-size:0.76rem; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); margin-bottom:0.6rem;}
-  .book-links{display:flex; gap:0.6rem; flex-wrap:wrap;}
-  .book-links a{
+  .book-links, .platform-row{display:flex; gap:0.6rem; flex-wrap:wrap;}
+  .book-links a, .platform-row a{
     font-size:0.82rem; font-weight:700; color:#fff; padding:0.5rem 0.9rem;
-    border-radius:20px; transition:filter .2s ease, transform .2s ease;
+    border-radius:20px; transition:filter .2s ease, transform .2s ease; box-shadow:0 3px 0 rgba(0,0,0,.18);
   }
-  .book-links a:hover{filter:brightness(0.9); transform:translateY(-1px);}
-  .book-links a.wa{background:#25D366;}
-  .book-links a.bkg{background:#003580;}
-  .book-links a.agoda{background:#EB2026;}
-  .book-links a.wego{background:#F36F21;}
+  .platform-row{margin-top:0.5rem;}
+  .platform-row a{padding:0.65rem 1.15rem; font-size:0.86rem;}
+  .book-links a:hover, .platform-row a:hover{filter:brightness(0.92); transform:translateY(-2px);}
+  /* brand colours darkened slightly so white text stays readable */
+  .wa{background:#0F7B5F;}
+  .bkg{background:#003580;}
+  .agoda{background:#D6191F;}
+  .wego{background:#B84A0E;}
   @media(max-width:800px){ .room-grid{grid-template-columns:1fr;} }
   .pricing-line{text-align:center; margin-top:2.6rem; color:var(--ink-soft); font-size:0.94rem;}
   .pricing-line strong{color:var(--ink);}
 
   /* FACILITIES */
   .facilities-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem;}
-  .facility{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:1.8rem 1.5rem; text-align:center;}
-  .facility svg{width:28px; height:28px; stroke:var(--accent); margin:0 auto 0.9rem;}
+  .facility{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.8rem 1.5rem; text-align:center; box-shadow:var(--shadow-3d);}
+  .facility svg{width:28px; height:28px; stroke:var(--accent); margin:0 auto 0.9rem; display:block;}
   .facility h3{font-size:1rem; margin-bottom:0.4rem;}
   .facility p{font-size:0.84rem; color:var(--ink-soft);}
   @media(max-width:900px){ .facilities-grid{grid-template-columns:repeat(2,1fr);} }
   @media(max-width:520px){ .facilities-grid{grid-template-columns:1fr;} }
 
+  /* 3D tilt (mouse and trackpad only) */
+  .tilt{transform-style:preserve-3d; will-change:transform; transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease;}
+  .tilt.tilting{transition:transform .08s linear, box-shadow .2s ease; box-shadow:0 2px 4px rgba(46,42,34,.06), 0 18px 30px rgba(46,42,34,.12), 0 40px 60px -20px rgba(46,42,34,.28);}
+  .tilt::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s ease;
+    background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.55), rgba(255,255,255,0) 55%);
+  }
+  .tilt.tilting::after{opacity:1;}
+  .facility, .review-article, .stat-row div{position:relative;}
+  .pop{transform:translateZ(36px);}
+  .pop-sm{transform:translateZ(20px);}
+
   /* LOCATION */
   .location{background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
   .location-inner{display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start;}
-  .location-inner h2{text-align:left;}
-  .location-map{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line);}
-  .location-map iframe{width:100%; height:340px; border:0;}
+  .location-map{border-radius:12px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow-3d);}
+  .location-map iframe{width:100%; height:340px; border:0; display:block;}
   .attraction-list{display:flex; flex-direction:column; gap:1.1rem; margin-top:1.6rem;}
   .attraction{display:flex; align-items:flex-start; gap:1rem; padding-bottom:1.1rem; border-bottom:1px solid var(--line);}
   .attraction:last-child{border-bottom:none; padding-bottom:0;}
   .attraction-icon{font-size:1.3rem; line-height:1;}
-  .attraction h4{font-size:0.98rem; margin-bottom:0.15rem;}
+  .attraction h3{font-size:0.98rem; margin-bottom:0.15rem;}
   .attraction small{color:var(--accent); font-weight:600; font-size:0.82rem;}
   .attraction p{font-size:0.85rem; color:var(--ink-soft); margin-top:0.15rem;}
   @media(max-width:900px){ .location-inner{grid-template-columns:1fr;} }
@@ -201,19 +338,19 @@
   /* REVIEWS */
   .google-reviews-card{
     display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:2rem 2.4rem; max-width:760px; margin:0 auto;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:2rem 2.4rem; max-width:760px; margin:0 auto; box-shadow:var(--shadow-3d);
   }
   .grc-left{display:flex; align-items:center; gap:1.1rem;}
   .grc-rating{font-family:'Fraunces',serif; font-weight:600; font-size:1.7rem; display:flex; align-items:center; gap:0.5rem;}
-  .grc-stars{color:#FFC107; font-size:1.05rem; letter-spacing:0.05em;}
+  .grc-stars{color:#E0A800; font-size:1.05rem; letter-spacing:0.05em;}
   .grc-sub{font-size:0.84rem; color:var(--ink-soft); margin-top:0.15rem;}
   .grc-btn{background:var(--accent); color:#fff; font-weight:700; font-size:0.9rem; padding:0.8rem 1.4rem; border-radius:var(--radius); transition:background .2s ease;}
   .grc-btn:hover{background:var(--accent-dark);}
   @media(max-width:560px){ .google-reviews-card{padding:1.6rem; justify-content:center; text-align:center;} .grc-left{flex-direction:column;} }
 
   .review-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:1.8rem;}
-  .review-article{border:2px solid var(--line); border-radius:12px; background:var(--card); overflow:hidden;}
+  .review-article{border:1px solid var(--line); border-radius:12px; background:var(--card); box-shadow:var(--shadow-3d);}
   .review-article-body{display:flex; align-items:flex-start; gap:1rem; padding:1.5rem;}
   .review-avatar{
     width:48px; height:48px; border-radius:10px; flex-shrink:0;
@@ -223,17 +360,14 @@
   }
   .review-article h3{font-size:1.02rem; font-weight:600; margin-bottom:0.35rem;}
   .review-article h3 a:hover{text-decoration:underline;}
-  .review-article p.rtext{
-    font-size:0.87rem; color:var(--ink-soft); display:-webkit-box;
-    -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:0.7rem;
-  }
-  .review-meta{display:flex; align-items:center; gap:0.4rem; color:#FFC107; font-size:0.85rem;}
+  .review-article p.rtext{font-size:0.87rem; color:var(--ink-soft); margin-bottom:0.7rem;}
+  .review-meta{display:flex; align-items:center; gap:0.4rem; color:#E0A800; font-size:0.85rem;}
   .review-meta small{color:var(--ink-soft); font-size:0.76rem; margin-left:0.3rem;}
   .review-badge-row{display:flex; justify-content:flex-end;}
   .review-badge{
     display:inline-flex; align-items:center; gap:0.4rem;
     background:var(--accent); color:#fff; padding:0.4rem 0.85rem;
-    border-radius:12px 0 12px 0; font-size:0.72rem; font-weight:600;
+    border-radius:12px 0 11px 0; font-size:0.72rem; font-weight:600;
   }
   .review-badge svg{width:14px; height:14px;}
   @media(max-width:900px){ .review-cards{grid-template-columns:1fr;} }
@@ -243,11 +377,11 @@
   .faq-item{border-bottom:1px solid var(--line);}
   .faq-q{
     width:100%; text-align:left; background:none; border:none; cursor:pointer;
-    padding:1.3rem 0; display:flex; justify-content:space-between; align-items:center;
+    padding:1.3rem 0; display:flex; justify-content:space-between; align-items:center; gap:1rem;
     font-family:'Fraunces',serif; font-size:1.05rem; font-weight:500; color:var(--ink);
   }
-  .faq-q span.icon{transition:transform .2s ease; color:var(--accent); font-size:1.2rem;}
-  .faq-item.open .faq-q span.icon{transform:rotate(45deg);}
+  .faq-q .icon{transition:transform .2s ease; color:var(--accent); font-size:1.2rem;}
+  .faq-item.open .faq-q .icon{transform:rotate(45deg);}
   .faq-a{max-height:0; overflow:hidden; transition:max-height .25s ease;}
   .faq-a p{padding-bottom:1.3rem; color:var(--ink-soft); font-size:0.94rem; max-width:60ch;}
 
@@ -257,42 +391,44 @@
   .contact-info{display:flex; flex-direction:column; gap:1.3rem;}
   .contact-row{display:flex; gap:1rem; align-items:flex-start;}
   .contact-row svg{width:20px; height:20px; stroke:var(--accent); flex-shrink:0; margin-top:2px;}
-  .contact-row h4{font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); margin-bottom:0.2rem;}
+  .contact-row h3{font-family:'Inter',sans-serif; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); margin-bottom:0.2rem; font-weight:600;}
   .contact-row a, .contact-row span{font-size:0.98rem; font-weight:500;}
-  .platform-row{display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:0.5rem;}
-  .platform-row a{
-    color:#fff; border-radius:20px; padding:0.65rem 1.15rem; font-size:0.86rem; font-weight:700;
-    transition:filter .2s ease, transform .2s ease;
-  }
-  .platform-row a:hover{filter:brightness(0.9); transform:translateY(-1px);}
-  .platform-row a.wa{background:#25D366;}
-  .platform-row a.bkg{background:#003580;}
-  .platform-row a.agoda{background:#EB2026;}
-  .platform-row a.wego{background:#F36F21;}
-  form{display:flex; flex-direction:column; gap:1rem;}
+  .contact-row a:hover{color:var(--accent);}
+  form{display:flex; flex-direction:column; gap:1rem; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:1.8rem; box-shadow:var(--shadow-3d);}
   .form-row{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
   label{font-size:0.78rem; font-weight:600; color:var(--ink-soft); margin-bottom:0.3rem; display:block;}
   input, select, textarea{
-    width:100%; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius);
-    padding:0.8rem 1rem; font-family:'Inter',sans-serif; font-size:0.94rem; color:var(--ink);
+    width:100%; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:0.8rem 1rem; font-family:'Inter',sans-serif; font-size:16px; color:var(--ink);
   }
   input:focus, select:focus, textarea:focus{outline:2px solid var(--accent); outline-offset:1px;}
   textarea{resize:vertical; min-height:90px;}
+  .form-submit{align-self:flex-start; border:none; cursor:pointer;}
   @media(max-width:900px){ .contact-inner{grid-template-columns:1fr; gap:2.5rem;} }
-  @media(max-width:560px){ .form-row{grid-template-columns:1fr;} }
+  @media(max-width:560px){ .form-row{grid-template-columns:1fr;} form{padding:1.3rem;} }
 
   footer{padding:2.6rem 0; text-align:center; color:var(--ink-soft); font-size:0.86rem;}
-  footer .brand{justify-content:center; margin-bottom:0.8rem;}
+  footer .brand{justify-content:center; margin-bottom:0.8rem; display:inline-flex;}
+  footer .brand img{width:28px; height:28px;}
   footer .foot-links{display:flex; gap:1.4rem; justify-content:center; margin-bottom:0.8rem; flex-wrap:wrap;}
+  footer .foot-links a:hover{color:var(--accent);}
 
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none !important;} }
+  /* Scroll reveal with a slight 3D swing (only when JS runs) */
+  html.js .reveal{opacity:0; transform:perspective(1100px) rotateX(12deg) translateY(36px); transform-origin:50% 100%; transition:opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1);}
+  html.js .reveal.in{opacity:1; transform:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important; animation:none !important;}
+    html.js .reveal{opacity:1; transform:none;}
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <nav class="nav">
-    <a href="#top" class="brand"><img src="logo.jpg" alt="Serene Homestay logo"><span style="color:var(--accent);">Serene</span>&nbsp;Homestay</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="brand"><img src="logo.jpg" alt="" width="32" height="32"><span><span class="accent">Serene</span>&nbsp;Homestay</span></a>
     <div class="navlinks">
       <a href="#gallery">Gallery</a>
       <a href="#about">About</a>
@@ -303,7 +439,7 @@
       <a href="#contact">Contact</a>
     </div>
     <a class="navcta" href="#contact">Book Now</a>
-    <button class="navtoggle" id="navtoggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="navtoggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobilenav"><span></span><span></span><span></span></button>
   </nav>
   <div class="mobilenav" id="mobilenav">
     <a href="#gallery">Gallery</a>
@@ -313,213 +449,219 @@
     <a href="#location">Location</a>
     <a href="#reviews">Reviews</a>
     <a href="#contact">Contact</a>
+    <a class="navcta" href="#contact">Book Now</a>
   </div>
 </header>
 
+<main>
 <div id="top" class="hero">
-  <div class="wrap">
-    <div class="hero-brand">
-      <img src="logo.jpg" alt="Serene Homestay logo">
-      <span><span style="color:var(--accent);">Serene</span> Homestay</span>
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-photo" id="heroPhoto">
+      <img src="photos/hero-garden.jpg" alt="Garden lawn, palms and farmland at Serene Homestay" width="1280" height="720" fetchpriority="high">
     </div>
-    <span class="hero-badge">★ Hirenasabi, Badami, Karnataka</span>
-    <h1>Slow Mornings &amp; <em>Farm Charm</em></h1>
-    <p class="hero-sub">Serene Homestay blends easy farmland living with genuine Karnataka hospitality. Open fields, bonfire evenings, and the Badami Caves just down the road.</p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="#rooms">Explore Rooms</a>
-      <a class="btn btn-line" href="#contact">Contact Us</a>
+    <div class="wrap hero-content">
+      <div class="hero-card" id="heroCard">
+      <div class="hero-brand">
+        <img src="logo.jpg" alt="Serene Homestay logo" width="76" height="76">
+        <span class="hb-name"><span class="accent">Serene</span> Homestay</span>
+      </div>
+      <span class="hero-badge">★ Hirenasabi, Badami, Karnataka</span>
+      <h1>Slow Mornings &amp; <em>Farm Charm</em> Near Badami</h1>
+      <p class="hero-sub">Serene Homestay blends easy farmland living with genuine Karnataka hospitality. Open fields, bonfire evenings, and the Badami Caves just down the road.</p>
+
+      </div>
+      <div class="hero-bottom">
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#rooms">Explore Rooms</a>
+        <a class="btn btn-line" href="#contact">Contact Us</a>
+      </div>
+      <div class="hero-pills">
+        <span class="pill"><span aria-hidden="true">🌾</span> Farm Living</span>
+        <span class="pill"><span aria-hidden="true">🔥</span> Bonfire Evenings</span>
+        <span class="pill"><span aria-hidden="true">🐾</span> Pet Friendly</span>
+        <span class="pill"><span aria-hidden="true">⭐</span> 4.7 on Google</span>
+      </div>
+      </div>
     </div>
-    <div class="hero-pills">
-      <span class="pill">🌾 Farm Living</span>
-      <span class="pill">🔥 Bonfire Evenings</span>
-      <span class="pill">🐾 Pet Friendly</span>
-      <span class="pill">⭐ Top Rated</span>
-    </div>
-    <div class="hero-gallery">
-      <img src="outsidephotos/12.jpg" alt="Serene Homestay farmland">
-      <img src="outsidephotos/23.jpg" alt="Farm grounds at Serene Homestay">
-      <div class="stack">
+  </div>
+  <div class="wrap hero-gallery-wrap">
+    <div class="hero-gallery3d" id="heroGallery">
+      <div class="hg-panel hg-left"><img src="outsidephotos/23.jpg" alt="Farm grounds at Serene Homestay" width="600" height="400"></div>
+      <div class="hg-panel hg-center"><img src="outsidephotos/12.jpg" alt="Serene Homestay farmland" width="800" height="500"></div>
+      <div class="hg-panel hg-right">
         <div class="room-slideshow" id="roomSlideshow">
           <img class="active" src="roomphoto/101.jpg" alt="Room 1 at Serene Homestay">
-          <img src="roomphoto/102.jpg" alt="Room 2 at Serene Homestay">
-          <img src="roomphoto/103.jpg" alt="Room 3 at Serene Homestay">
-          <img src="roomphoto/104.jpg" alt="Room 4 at Serene Homestay">
-          <img src="roomphoto/105.jpeg" alt="Room 5 at Serene Homestay">
+          <img src="roomphoto/102.jpg" alt="Room 2 at Serene Homestay" loading="lazy">
+          <img src="roomphoto/103.jpg" alt="Room 3 at Serene Homestay" loading="lazy">
+          <img src="roomphoto/104.jpg" alt="Room 4 at Serene Homestay" loading="lazy">
+          <img src="roomphoto/105.jpeg" alt="Room 5 at Serene Homestay" loading="lazy">
         </div>
-        <img src="outsidephotos/45.jpg" alt="Evening at Serene Homestay">
+        <img src="outsidephotos/45.jpg" alt="Evening at Serene Homestay" width="600" height="400">
       </div>
     </div>
   </div>
 </div>
 
 <section class="gallery-section" id="gallery">
-  <div class="wrap" style="text-align:center; margin-bottom:2.6rem;">
+  <div class="wrap reveal" style="text-align:center; margin-bottom:1.4rem;">
     <span class="section-tag">Moments at Serene</span>
     <h2 class="section-title">A Look Around the Farm</h2>
   </div>
-  <div class="marquee-row">
-    <div class="marquee-track">
-      <img src="outsidephotos/12.jpg" alt="Serene Homestay farmland">
-      <img src="outsidephotos/14.png" alt="Serene Homestay outdoors">
-      <img src="outsidephotos/23.jpg" alt="Farm view at Serene Homestay">
-      <img src="outsidephotos/37.jpg" alt="Serene Homestay grounds">
-      <img src="outsidephotos/44.jpg" alt="Serene Homestay farmland view">
-      <img src="outsidephotos/45.jpg" alt="Evening at Serene Homestay">
-      <img src="outsidephotos/50.jpg" alt="Farm path at Serene Homestay">
-      <img src="outsidephotos/46.jpg" alt="Serene Homestay farm grounds">
-      <img src="outsidephotos/70.jpeg" alt="Serene Homestay evening view">
-      <img src="outsidephotos/69.jpeg" alt="Serene Homestay farmland">
-      <!-- duplicate set for seamless loop -->
-      <img src="outsidephotos/12.jpg" alt="Serene Homestay farmland">
-      <img src="outsidephotos/14.png" alt="Serene Homestay outdoors">
-      <img src="outsidephotos/23.jpg" alt="Farm view at Serene Homestay">
-      <img src="outsidephotos/37.jpg" alt="Serene Homestay grounds">
-      <img src="outsidephotos/44.jpg" alt="Serene Homestay farmland view">
-      <img src="outsidephotos/45.jpg" alt="Evening at Serene Homestay">
-      <img src="outsidephotos/50.jpg" alt="Farm path at Serene Homestay">
-      <img src="outsidephotos/46.jpg" alt="Serene Homestay farm grounds">
-      <img src="outsidephotos/70.jpeg" alt="Serene Homestay evening view">
-      <img src="outsidephotos/69.jpeg" alt="Serene Homestay farmland">
+  <div class="ring-stage" id="ringStage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photo gallery. Use the arrow keys or drag to spin.">
+    <div class="ring-floor" aria-hidden="true"></div>
+    <div class="ring" id="ring">
+      <figure class="ring-item"><img src="photos/gazebo-night.jpg" alt="Lit gazebo in the garden at night" decoding="async"></figure>
+      <figure class="ring-item"><img src="photos/farm-dog.jpg" alt="Our resident farm dog" decoding="async"></figure>
+      <figure class="ring-item"><img src="photos/garden-lights.jpg" alt="Garden lawn with string lights" decoding="async"></figure>
+      <figure class="ring-item"><img src="photos/tyre-swing.jpg" alt="Tyre swing under the trees" decoding="async"></figure>
+      <figure class="ring-item"><img src="photos/garden-lawn.jpg" alt="Garden lawn and trees" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/12.jpg" alt="Serene Homestay farmland" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/14.png" alt="Serene Homestay outdoors" decoding="async"></figure>
+      <figure class="ring-item"><img src="roomphoto/101.jpg" alt="Room at Serene Homestay" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/23.jpg" alt="Farm view at Serene Homestay" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/37.jpg" alt="Serene Homestay grounds" decoding="async"></figure>
+      <figure class="ring-item"><img src="roomphoto/102.jpg" alt="Room at Serene Homestay" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/44.jpg" alt="Serene Homestay farmland view" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/45.jpg" alt="Evening at Serene Homestay" decoding="async"></figure>
+      <figure class="ring-item"><img src="roomphoto/103.jpg" alt="Room at Serene Homestay" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/50.jpg" alt="Farm path at Serene Homestay" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/46.jpg" alt="Serene Homestay farm grounds" decoding="async"></figure>
+      <figure class="ring-item"><img src="roomphoto/104.jpg" alt="Room at Serene Homestay" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/70.jpeg" alt="Serene Homestay evening view" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/69.jpeg" alt="Serene Homestay farmland" decoding="async"></figure>
+      <figure class="ring-item"><img src="roomphoto/105.jpeg" alt="Room at Serene Homestay" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/18.jpg" alt="Serene Homestay outdoors" decoding="async"></figure>
+      <figure class="ring-item"><img src="outsidephotos/54.jpg" alt="Serene Homestay grounds" decoding="async"></figure>
+      <figure class="ring-item"><img src="roomphoto/101%20(2).jpg" alt="Room at Serene Homestay" decoding="async"></figure>
     </div>
   </div>
-  <div class="marquee-row reverse">
-    <div class="marquee-track">
-      <img src="outsidephotos/18.jpg" alt="Serene Homestay outdoors">
-      <img src="outsidephotos/54.jpg" alt="Serene Homestay grounds">
-      <img src="roomphoto/101%20(2).jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/101.jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/102.jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/103%20(2).jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/103.jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/104.jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/105.jpeg" alt="Room at Serene Homestay">
-      <!-- duplicate set for seamless loop -->
-      <img src="outsidephotos/18.jpg" alt="Serene Homestay outdoors">
-      <img src="outsidephotos/54.jpg" alt="Serene Homestay grounds">
-      <img src="roomphoto/101%20(2).jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/101.jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/102.jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/103%20(2).jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/103.jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/104.jpg" alt="Room at Serene Homestay">
-      <img src="roomphoto/105.jpeg" alt="Room at Serene Homestay">
-    </div>
+  <div class="ring-controls">
+    <button class="ring-btn" id="ringPrev" type="button" aria-label="Previous photo">←</button>
+    <span class="ring-hint">Drag or tap the arrows to spin</span>
+    <button class="ring-btn" id="ringNext" type="button" aria-label="Next photo">→</button>
   </div>
 </section>
 
 <section class="about" id="about">
   <div class="wrap">
     <div class="about-box">
-      <div class="about-copy">
+      <div class="about-copy reveal">
         <span class="section-tag">Our Story</span>
         <h2 class="section-title">A Working Farm With Rooms for Guests</h2>
         <p>Serene Homestay sits on farmland in Hirenasabi, a short drive from Badami's red sandstone hills. Whether you're here to explore the Chalukya-era temples nearby or simply do nothing at all, we keep the pace unhurried.</p>
         <p>Every stay includes access to open fields and picnic seating. Bonfire evenings and meals are available as add-ons on request.</p>
         <div class="stat-row">
-          <div><span>4.7★</span><small>Avg Rating</small></div>
-          <div><span>60+</span><small>Acres of Farmland</small></div>
-          <div><span>5</span><small>Rooms (4 Double + 1 Quad)</small></div>
+          <div class="tilt"><span class="pop-sm">4.7★</span><small>Avg Rating</small></div>
+          <div class="tilt"><span class="pop-sm">60+</span><small>Acres of Farmland</small></div>
+          <div class="tilt"><span class="pop-sm">5</span><small>Rooms (4 Double + 1 Quad)</small></div>
         </div>
         <p class="quote">"We don't just offer a room — we offer a slower pace, with authentic North Karnataka food and a bonfire evening available on request."</p>
       </div>
-      <div class="about-img">
-        <img src="main.jpg" alt="Serene Homestay grounds">
+      <div class="about-img reveal" id="aboutImg">
+        <div class="plate two" aria-hidden="true"></div>
+        <div class="plate" aria-hidden="true"></div>
+        <img src="main.jpg" alt="Serene Homestay grounds" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
 </section>
+
 <section class="rooms" id="rooms">
   <div class="wrap">
-    <div class="rooms-head">
+    <div class="rooms-head reveal">
       <span class="section-tag">Accommodation</span>
       <h2 class="section-title">Comfortable Rooms for Every Traveller</h2>
-      <p class="section-sub" style="margin:0 auto;">Every room includes an attached bathroom, drinking water, and charging points — pick by size and book whichever way suits you.</p>
+      <p class="section-sub" style="margin:0 auto;">Every room includes an attached bathroom, drinking water, and charging points. Pick by size and book whichever way suits you.</p>
     </div>
-    <div class="room-grid">
-      <div class="room-card">
-        <span class="room-badge">4 Rooms Available</span>
-        <h3>Double Bedroom</h3>
-        <ul>
+    <div class="room-grid reveal">
+      <div class="room-card tilt">
+        <span class="room-badge pop">4 Rooms Available</span>
+        <h3 class="pop">Double Bedroom</h3>
+        <ul class="pop-sm">
           <li>Double occupancy, attached bathroom</li>
           <li>Hot &amp; cold water</li>
           <li>Access to farm grounds &amp; picnic seating</li>
           <li>Bonfire evening available (extra charge)</li>
         </ul>
-        <div class="book-via">Book via</div>
-        <div class="book-links">
-          <a class="wa" href="https://wa.me/917338216616" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="bkg" href="https://www.booking.com/hotel/in/serene-homestay-hirenasabi.html" target="_blank" rel="noopener">Booking.com</a>
-          <a class="agoda" href="https://www.agoda.com/serene-home-stay/hotel/badami-in.html" target="_blank" rel="noopener">Agoda</a>
-          <a class="wego" href="https://www.wego.co.in/hotels/india/badami/serene-homestay-3733384" target="_blank" rel="noopener">Wego</a>
+        <div class="pop-sm">
+          <div class="book-via">Book via</div>
+          <div class="book-links">
+            <a class="wa" href="https://wa.me/917338216616" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="bkg" href="https://www.booking.com/hotel/in/serene-homestay-hirenasabi.html" target="_blank" rel="noopener">Booking.com</a>
+            <a class="agoda" href="https://www.agoda.com/serene-home-stay/hotel/badami-in.html" target="_blank" rel="noopener">Agoda</a>
+            <a class="wego" href="https://www.wego.co.in/hotels/india/badami/serene-homestay-3733384" target="_blank" rel="noopener">Wego</a>
+          </div>
         </div>
       </div>
-      <div class="room-card">
-        <span class="room-badge">1 Room Available</span>
-        <h3>Quadruple Room</h3>
-        <ul>
+      <div class="room-card tilt">
+        <span class="room-badge pop">1 Room Available</span>
+        <h3 class="pop">Quadruple Room</h3>
+        <ul class="pop-sm">
           <li>Sleeps up to 4, extra floor space</li>
           <li>Attached bathroom</li>
           <li>Ideal for families &amp; small groups</li>
           <li>Bonfire evening available (extra charge)</li>
         </ul>
-        <div class="book-via">Book via</div>
-        <div class="book-links">
-          <a class="wa" href="https://wa.me/917338216616" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="bkg" href="https://www.booking.com/hotel/in/serene-homestay-hirenasabi.html" target="_blank" rel="noopener">Booking.com</a>
-          <a class="agoda" href="https://www.agoda.com/serene-home-stay/hotel/badami-in.html" target="_blank" rel="noopener">Agoda</a>
-          <a class="wego" href="https://www.wego.co.in/hotels/india/badami/serene-homestay-3733384" target="_blank" rel="noopener">Wego</a>
+        <div class="pop-sm">
+          <div class="book-via">Book via</div>
+          <div class="book-links">
+            <a class="wa" href="https://wa.me/917338216616" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="bkg" href="https://www.booking.com/hotel/in/serene-homestay-hirenasabi.html" target="_blank" rel="noopener">Booking.com</a>
+            <a class="agoda" href="https://www.agoda.com/serene-home-stay/hotel/badami-in.html" target="_blank" rel="noopener">Agoda</a>
+            <a class="wego" href="https://www.wego.co.in/hotels/india/badami/serene-homestay-3733384" target="_blank" rel="noopener">Wego</a>
+          </div>
         </div>
       </div>
     </div>
-    <p class="pricing-line">Pricing varies by season and group size — <strong>message us on WhatsApp</strong> for the best direct rate.</p>
+    <p class="pricing-line">Pricing varies by season and group size. <strong>Message us on WhatsApp</strong> for the best direct rate.</p>
   </div>
 </section>
 
 <section id="facilities">
   <div class="wrap">
-    <div class="rooms-head">
+    <div class="rooms-head reveal">
       <span class="section-tag">Facilities</span>
       <h2 class="section-title">Everything You Need for a Perfect Stay</h2>
     </div>
-    <div class="facilities-grid">
-      <div class="facility">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M6 6l12 12M18 6L6 18"/></svg>
-        <h3>Farm Living</h3>
+    <div class="facilities-grid reveal">
+      <div class="facility tilt">
+        <svg class="pop" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M6 6l12 12M18 6L6 18"/></svg>
+        <h3 class="pop-sm">Farm Living</h3>
         <p>Open fields &amp; fresh air every morning.</p>
       </div>
-      <div class="facility">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4-2 5-2 8a2 2 0 0 0 4 0c2 2 2 6-2 10-4-4-4-8-2-10-2-1-2-4 2-8Z"/></svg>
-        <h3>Bonfire Evenings</h3>
-        <p>Warm fires under a starlit sky — available on request, extra charge.</p>
+      <div class="facility tilt">
+        <svg class="pop" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c2 4-2 5-2 8a2 2 0 0 0 4 0c2 2 2 6-2 10-4-4-4-8-2-10-2-1-2-4 2-8Z"/></svg>
+        <h3 class="pop-sm">Bonfire Evenings</h3>
+        <p>Warm fires under a starlit sky, available on request at extra charge.</p>
       </div>
-      <div class="facility">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="4"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="9" cy="4" r="1.6"/><circle cx="15" cy="4" r="1.6"/></svg>
-        <h3>Pet Friendly</h3>
-        <p>Your pets are welcome — we have a resident farm pet too.</p>
+      <div class="facility tilt">
+        <svg class="pop" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="4"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="9" cy="4" r="1.6"/><circle cx="15" cy="4" r="1.6"/></svg>
+        <h3 class="pop-sm">Pet Friendly</h3>
+        <p>Your pets are welcome, and we have a resident farm pet too.</p>
       </div>
-      <div class="facility">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v6M11 3v6M7 6h4M15 3c-1.5 2-1.5 4 0 6v12"/></svg>
-        <h3>Authentic Karnataka Food</h3>
+      <div class="facility tilt">
+        <svg class="pop" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v6M11 3v6M7 6h4M15 3c-1.5 2-1.5 4 0 6v12"/></svg>
+        <h3 class="pop-sm">Authentic Karnataka Food</h3>
         <p>North Karnataka breakfast &amp; dinner, on prior order only.</p>
       </div>
-      <div class="facility">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M6 12V6a2 2 0 0 1 2-2h3v8M4 16h16l-1 4H5l-1-4Z"/></svg>
-        <h3>Clean Bathrooms</h3>
+      <div class="facility tilt">
+        <svg class="pop" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M6 12V6a2 2 0 0 1 2-2h3v8M4 16h16l-1 4H5l-1-4Z"/></svg>
+        <h3 class="pop-sm">Clean Bathrooms</h3>
         <p>Attached, with hot &amp; cold water.</p>
       </div>
-      <div class="facility">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 12 6l7 6.5M6 11v8h12v-8"/></svg>
-        <h3>Free Parking</h3>
+      <div class="facility tilt">
+        <svg class="pop" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 12 6l7 6.5M6 11v8h12v-8"/></svg>
+        <h3 class="pop-sm">Free Parking</h3>
         <p>Secure on-site parking for guests.</p>
       </div>
-      <div class="facility">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
-        <h3>Charging &amp; Wi-Fi Ready</h3>
-        <p>Charging points across the property.</p>
+      <div class="facility tilt">
+        <svg class="pop" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M13 6l-3 5h4l-3 5"/></svg>
+        <h3 class="pop-sm">Charging Points</h3>
+        <p>Charging points in every room and across the property.</p>
       </div>
-      <div class="facility">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>
-        <h3>Space to Breathe</h3>
+      <div class="facility tilt">
+        <svg class="pop" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>
+        <h3 class="pop-sm">Space to Breathe</h3>
         <p>Quiet, unhurried surroundings.</p>
       </div>
     </div>
@@ -528,41 +670,45 @@
 
 <section class="location" id="location">
   <div class="wrap location-inner">
-    <div>
+    <div class="reveal">
       <span class="section-tag">Find Us</span>
       <h2 class="section-title">Farmland Outside Badami</h2>
-      <p class="section-sub">Cholachguda Road, Hirenasabi, Badami Taluk, Bagalkot District, Karnataka – 587114. About 30 minutes by road from Badami town.</p>
+      <p class="section-sub">Cholachguda Road, Hirenasabi, Badami Taluk, Bagalkot District, Karnataka – 587114. About 11 km, or a 20-minute drive, from Badami town.</p>
       <div class="location-map" style="margin-top:1.6rem;">
         <iframe src="https://www.google.com/maps?q=15.8829684,75.7355743&z=17&output=embed" loading="lazy" allowfullscreen title="Serene Homestay location map"></iframe>
       </div>
     </div>
-    <div>
+    <div class="reveal">
       <span class="section-tag">Nearby Attractions</span>
       <h2 class="section-title" style="font-size:1.6rem;">Worth the Short Drive</h2>
+      <figure class="attraction-photo tilt">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Bhootnath_Temple_Badami%2C_Badami%2C_Karnataka.jpg/1280px-Bhootnath_Temple_Badami%2C_Badami%2C_Karnataka.jpg" alt="Bhutanatha temple reflected in Agastya lake, below Badami's red sandstone cliffs" loading="lazy" decoding="async">
+        <figcaption>Bhutanatha Temple on Agastya Lake, Badami<small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Bhootnath_Temple_Badami,_Badami,_Karnataka.jpg" target="_blank" rel="noopener">Ram Nagesh Thota</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figcaption>
+      </figure>
       <div class="attraction-list">
         <div class="attraction">
-          <span class="attraction-icon">🏛️</span>
-          <div><h4>Badami Cave Temples</h4><small>~11 km · 20 min drive</small><p>Red sandstone cave temples carved into the cliffs.</p></div>
+          <span class="attraction-icon" aria-hidden="true">🏛️</span>
+          <div><h3>Badami Cave Temples</h3><small>~11 km · 20 min drive</small><p>Red sandstone cave temples carved into the cliffs.</p></div>
         </div>
         <div class="attraction">
-          <span class="attraction-icon">🛕</span>
-          <div><h4>Banashankari Temple</h4><small>~3 km · 5 min drive</small><p>famous Devi Temple.</p></div>
+          <span class="attraction-icon" aria-hidden="true">🛕</span>
+          <div><h3>Banashankari Temple</h3><small>~3 km · 5 min drive</small><p>Famous temple of the goddess Banashankari.</p></div>
         </div>
         <div class="attraction">
-          <span class="attraction-icon">🛕</span>
-          <div><h4>Pattadakal Monuments</h4><small>~15 km · 25 min drive</small><p>UNESCO Chalukya-era temple complex.</p></div>
+          <span class="attraction-icon" aria-hidden="true">🛕</span>
+          <div><h3>Pattadakal Monuments</h3><small>~15 km · 25 min drive</small><p>UNESCO Chalukya-era temple complex.</p></div>
         </div>
         <div class="attraction">
-          <span class="attraction-icon">⛩️</span>
-          <div><h4>Aihole Temples</h4><small>~25 km · 40 min drive</small><p>Village of hundreds of early temples on the Malaprabha river.</p></div>
+          <span class="attraction-icon" aria-hidden="true">⛩️</span>
+          <div><h3>Aihole Temples</h3><small>~25 km · 40 min drive</small><p>Village of hundreds of early temples on the Malaprabha river.</p></div>
         </div>
         <div class="attraction">
-          <span class="attraction-icon">🚉</span>
-          <div><h4>Badami Railway Station</h4><small>~11 km · 20 min drive</small><p>We can help arrange pickup from the station.</p></div>
+          <span class="attraction-icon" aria-hidden="true">🚉</span>
+          <div><h3>Badami Railway Station</h3><small>~11 km · 20 min drive</small><p>We can help arrange pickup from the station.</p></div>
         </div>
         <div class="attraction">
-          <span class="attraction-icon">✈️</span>
-          <div><h4>Hubli Airport</h4><small>~105 km · 2 hr drive</small><p>Nearest airport, roughly a two-hour drive away.</p></div>
+          <span class="attraction-icon" aria-hidden="true">✈️</span>
+          <div><h3>Hubli Airport</h3><small>~105 km · 2 hr drive</small><p>Nearest airport, roughly a two-hour drive away.</p></div>
         </div>
       </div>
     </div>
@@ -571,70 +717,61 @@
 
 <section id="reviews">
   <div class="wrap">
-    <div class="rooms-head">
+    <div class="rooms-head reveal">
       <span class="section-tag">Guest Reviews</span>
       <h2 class="section-title">See What Guests Say on Google</h2>
     </div>
-    <div class="google-reviews-card">
+    <div class="google-reviews-card reveal">
       <div class="grc-left">
-        <svg viewBox="0 0 48 48" width="40" height="40"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.9 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4c-7.4 0-13.8 4.1-17.1 10.1z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.5-1.9 14.3-5.1l-6.6-5.6c-2 1.4-4.6 2.2-7.7 2.2-5.2 0-9.7-3.3-11.3-8l-6.6 5.1C9.9 39.6 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.7l6.6 5.6C41.9 36 44 30.5 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
+        <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.9 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4c-7.4 0-13.8 4.1-17.1 10.1z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.5-1.9 14.3-5.1l-6.6-5.6c-2 1.4-4.6 2.2-7.7 2.2-5.2 0-9.7-3.3-11.3-8l-6.6 5.1C9.9 39.6 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.7l6.6 5.6C41.9 36 44 30.5 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
         <div>
-          <div class="grc-rating">4.7 <span class="grc-stars">★★★★★</span></div>
+          <div class="grc-rating">4.7 <span class="grc-stars" aria-label="4.7 out of 5 stars">★★★★★</span></div>
           <div class="grc-sub">Based on Google &amp; guest reviews</div>
         </div>
       </div>
       <a class="grc-btn" href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">Read Reviews on Google →</a>
     </div>
 
-    <div class="review-cards">
-      <article class="review-article">
-        <div class="review-article-body">
-          <div class="review-avatar">P</div>
+    <div class="review-cards reveal">
+      <article class="review-article tilt">
+        <div class="review-article-body pop-sm">
+          <div class="review-avatar" aria-hidden="true">P</div>
           <div>
             <h3><a href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">Excellent farm stay experience</a></h3>
             <p class="rtext">Rooms are neat and clean, the food is fresh and tasty, and the host was very helpful and kind. Had a wonderful stay here, highly recommended.</p>
-            <div class="review-meta">★★★★★ <small>Posted by Guest · Google</small></div>
+            <div class="review-meta"><span aria-label="5 out of 5 stars">★★★★★</span> <small>Posted by Guest · Google</small></div>
           </div>
         </div>
         <div class="review-badge-row">
-          <a class="review-badge" href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">
-            <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.9 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4c-7.4 0-13.8 4.1-17.1 10.1z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.5-1.9 14.3-5.1l-6.6-5.6c-2 1.4-4.6 2.2-7.7 2.2-5.2 0-9.7-3.3-11.3-8l-6.6 5.1C9.9 39.6 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.7l6.6 5.6C41.9 36 44 30.5 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
-            Google Review
-          </a>
+          <a class="review-badge" href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">Google Review</a>
         </div>
       </article>
 
-      <article class="review-article">
-        <div class="review-article-body">
-          <div class="review-avatar">G</div>
+      <article class="review-article tilt">
+        <div class="review-article-body pop-sm">
+          <div class="review-avatar" aria-hidden="true">G</div>
           <div>
             <h3><a href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">Peaceful location near Badami</a></h3>
             <p class="rtext">Excellent location amidst greenery and plantations, close to the historical caves and temples. Serene and peaceful atmosphere — great for a relaxing stay with family.</p>
-            <div class="review-meta">★★★★★ <small>Posted by Guest · Google</small></div>
+            <div class="review-meta"><span aria-label="5 out of 5 stars">★★★★★</span> <small>Posted by Guest · Google</small></div>
           </div>
         </div>
         <div class="review-badge-row">
-          <a class="review-badge" href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">
-            <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.9 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4c-7.4 0-13.8 4.1-17.1 10.1z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.5-1.9 14.3-5.1l-6.6-5.6c-2 1.4-4.6 2.2-7.7 2.2-5.2 0-9.7-3.3-11.3-8l-6.6 5.1C9.9 39.6 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.7l6.6 5.6C41.9 36 44 30.5 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
-            Google Review
-          </a>
+          <a class="review-badge" href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">Google Review</a>
         </div>
       </article>
 
-      <article class="review-article">
-        <div class="review-article-body">
-          <div class="review-avatar">S</div>
+      <article class="review-article tilt">
+        <div class="review-article-body pop-sm">
+          <div class="review-avatar" aria-hidden="true">S</div>
           <div>
             <h3><a href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">Great value, friendly hosts</a></h3>
             <p class="rtext">Calm and beautiful location at an affordable price. Well maintained property with friendly staff, and the food was delicious. Good roads to reach the location too.</p>
-            <div class="review-meta">★★★★☆ <small>Posted by Guest · Google</small></div>
+            <div class="review-meta"><span aria-label="4 out of 5 stars">★★★★☆</span> <small>Posted by Guest · Google</small></div>
           </div>
         </div>
         <div class="review-badge-row">
-          <a class="review-badge" href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">
-            <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.9 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4c-7.4 0-13.8 4.1-17.1 10.1z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.5-1.9 14.3-5.1l-6.6-5.6c-2 1.4-4.6 2.2-7.7 2.2-5.2 0-9.7-3.3-11.3-8l-6.6 5.1C9.9 39.6 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.7l6.6 5.6C41.9 36 44 30.5 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
-            Google Review
-          </a>
+          <a class="review-badge" href="https://www.google.com/search?q=Serene+Homestay+Hirenasabi+Badami+reviews" target="_blank" rel="noopener">Google Review</a>
         </div>
       </article>
     </div>
@@ -643,30 +780,30 @@
 
 <section id="faq">
   <div class="wrap">
-    <div class="rooms-head">
+    <div class="rooms-head reveal">
       <span class="section-tag">FAQ</span>
       <h2 class="section-title">Frequently Asked Questions</h2>
     </div>
-    <div class="faq">
+    <div class="faq reveal">
       <div class="faq-item">
-        <button class="faq-q">What are the check-in and check-out times? <span class="icon">+</span></button>
-        <div class="faq-a"><p>Check-in is from 12:00 AM. Check-out is by 10:00 AM.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false">What are the check-in and check-out times? <span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Check-in is from 12:00 PM (noon). Check-out is by 10:00 AM.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Is food included? <span class="icon">+</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">Is food included? <span class="icon" aria-hidden="true">+</span></button>
         <div class="faq-a"><p>Breakfast and dinner are available, but only on prior order. We serve authentic North Karnataka cuisine.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">How far is Serene Homestay from Badami town? <span class="icon">+</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">How far is Serene Homestay from Badami town? <span class="icon" aria-hidden="true">+</span></button>
         <div class="faq-a"><p>About 11 km, roughly a 20-minute drive. We're also close to Pattadakal and Aihole for day trips.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Are pets allowed? <span class="icon">+</span></button>
-        <div class="faq-a"><p>Yes — Serene Homestay is pet-friendly. We also have our own resident pet on the farm, so just let us know in advance if that matters for your visit.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false">Are pets allowed? <span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Yes, Serene Homestay is pet-friendly. We also have our own resident pet on the farm, so just let us know in advance if that matters for your visit.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Is direct booking available? <span class="icon">+</span></button>
-        <div class="faq-a"><p>Yes — message us on WhatsApp or call directly for the best rate. We're also listed on Booking.com, Agoda, and Wego.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false">Is direct booking available? <span class="icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Yes. Message us on WhatsApp or call directly for the best rate. We're also listed on Booking.com, Agoda, and Wego.</p></div>
       </div>
     </div>
   </div>
@@ -674,25 +811,25 @@
 
 <section class="contact" id="contact">
   <div class="wrap contact-inner">
-    <div class="contact-info">
+    <div class="contact-info reveal">
       <span class="section-tag">Get in Touch</span>
       <h2 class="section-title">Ready to Book Your Stay?</h2>
-      <p class="section-sub">Reach out directly for the best rates and personalised help — we reply personally, usually fastest on WhatsApp.</p>
+      <p class="section-sub">Reach out directly for the best rates and personalised help. We reply personally, usually fastest on WhatsApp.</p>
       <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        <div><h4>Address</h4><span>Cholachguda Road, Hirenasabi, Badami Taluk, Bagalkot – 587114, Karnataka</span></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><h3>Address</h3><span>Cholachguda Road, Hirenasabi, Badami Taluk, Bagalkot – 587114, Karnataka</span></div>
       </div>
       <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <div><h4>Phone</h4><a href="tel:+917338216616">+91 73382 16616</a></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div><h3>Phone</h3><a href="tel:+917338216616">+91 73382 16616</a></div>
       </div>
       <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <div><h4>WhatsApp</h4><a href="https://wa.me/917338216616" target="_blank" rel="noopener">Chat with us →</a></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <div><h3>WhatsApp</h3><a href="https://wa.me/917338216616" target="_blank" rel="noopener">Chat with us →</a></div>
       </div>
       <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
-        <div><h4>Instagram</h4><a href="https://www.instagram.com/serenehomestay/" target="_blank" rel="noopener">@serenehomestay</a></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+        <div><h3>Instagram</h3><a href="https://www.instagram.com/serenehomestay/" target="_blank" rel="noopener">@serenehomestay</a></div>
       </div>
       <div class="platform-row">
         <a class="wa" href="https://wa.me/917338216616" target="_blank" rel="noopener">WhatsApp</a>
@@ -701,10 +838,10 @@
         <a class="wego" href="https://www.wego.co.in/hotels/india/badami/serene-homestay-3733384" target="_blank" rel="noopener">Wego</a>
       </div>
     </div>
-    <form onsubmit="return sendEnquiry(event)">
+    <form id="enquiryForm" class="reveal" novalidate>
       <div class="form-row">
-        <div><label for="name">Your Name</label><input id="name" type="text" placeholder="Full name" required></div>
-        <div><label for="phone">Phone / WhatsApp</label><input id="phone" type="tel" placeholder="+91" required></div>
+        <div><label for="name">Your Name</label><input id="name" type="text" placeholder="Full name" autocomplete="name" required></div>
+        <div><label for="phone">Phone / WhatsApp</label><input id="phone" type="tel" placeholder="+91" autocomplete="tel" required></div>
       </div>
       <div class="form-row">
         <div><label for="checkin">Check-in Date</label><input id="checkin" type="date"></div>
@@ -715,79 +852,228 @@
         <select id="room">
           <option>Double Bedroom</option>
           <option>Quadruple Room</option>
+          <option>Not sure yet</option>
         </select>
       </div>
       <div><label for="message">Message</label><textarea id="message" placeholder="Group size, dietary needs, anything else"></textarea></div>
-      <button class="btn btn-solid" type="submit" style="align-self:flex-start; border:none; cursor:pointer;">Send Enquiry →</button>
+      <button class="btn btn-solid form-submit" type="submit">Send Enquiry on WhatsApp →</button>
     </form>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <a href="#top" class="brand" style="justify-content:center;"><img src="/logo.jpg" alt="Serene Homestay logo" style="width:28px;height:28px;border-radius:50%;object-fit:cover;"><span style="color:var(--accent);">Serene</span>&nbsp;Homestay</a>
+    <a href="#top" class="brand"><img src="logo.jpg" alt="" width="28" height="28" loading="lazy"><span><span class="accent">Serene</span>&nbsp;Homestay</span></a>
     <div class="foot-links">
       <a href="#about">About</a><a href="#rooms">Rooms</a><a href="#location">Location</a><a href="#contact">Contact</a>
     </div>
-    <p>Hirenasabi, Badami, Karnataka · © 2026 Serene Homestay · All Rights Reserved</p>
+    <p>Hirenasabi, Badami, Karnataka · © <span id="year">2026</span> Serene Homestay · All Rights Reserved</p>
   </div>
 </footer>
 
 <script>
-  (function(){
-    var slides = document.querySelectorAll('#roomSlideshow img');
-    var current = 0;
-    if(slides.length > 1){
-      setInterval(function(){
-        slides[current].classList.remove('active');
-        current = (current + 1) % slides.length;
-        slides[current].classList.add('active');
-      }, 3000);
-    }
-  })();
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  document.getElementById('navtoggle').addEventListener('click', function(){
-    document.getElementById('mobilenav').classList.toggle('open');
-  });
-  document.querySelectorAll('.mobilenav a').forEach(function(a){
-    a.addEventListener('click', function(){ document.getElementById('mobilenav').classList.remove('open'); });
-  });
+  /* Room photo slideshow */
+  var slides = document.querySelectorAll('#roomSlideshow img'), current = 0;
+  if(slides.length > 1 && !reduceMotion){
+    setInterval(function(){
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 3000);
+  }
 
+  /* Mobile menu */
+  var toggle = document.getElementById('navtoggle'), menu = document.getElementById('mobilenav');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+  /* FAQ accordion */
   document.querySelectorAll('.faq-q').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var item = btn.parentElement;
-      var answer = item.querySelector('.faq-a');
-      var isOpen = item.classList.contains('open');
+      var item = btn.parentElement, answer = item.querySelector('.faq-a'), isOpen = item.classList.contains('open');
       document.querySelectorAll('.faq-item').forEach(function(i){
         i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
         i.querySelector('.faq-a').style.maxHeight = null;
       });
       if(!isOpen){
         item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
         answer.style.maxHeight = answer.scrollHeight + 'px';
       }
     });
   });
 
-  function sendEnquiry(e){
+  /* Enquiry form → WhatsApp */
+  var checkin = document.getElementById('checkin'), checkout = document.getElementById('checkout');
+  var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  checkin.min = checkout.min = today.toISOString().slice(0, 10);
+  checkin.addEventListener('change', function(){
+    checkout.min = checkin.value || checkin.min;
+    if(checkout.value && checkout.value <= checkin.value) checkout.value = '';
+  });
+  document.getElementById('enquiryForm').addEventListener('submit', function(e){
     e.preventDefault();
-    var name = document.getElementById('name').value;
-    var phone = document.getElementById('phone').value;
-    var checkin = document.getElementById('checkin').value;
-    var checkout = document.getElementById('checkout').value;
-    var room = document.getElementById('room').value;
-    var message = document.getElementById('message').value;
-    var text = "Hi! I'd like to enquire about Serene Homestay.%0A" +
-      "Name: " + encodeURIComponent(name) + "%0A" +
-      "Phone: " + encodeURIComponent(phone) + "%0A" +
-      "Check-in: " + encodeURIComponent(checkin) + "%0A" +
-      "Check-out: " + encodeURIComponent(checkout) + "%0A" +
-      "Room: " + encodeURIComponent(room) + "%0A" +
-      "Message: " + encodeURIComponent(message);
-    window.open("https://wa.me/917338216616?text=" + text, "_blank");
-    return false;
+    var form = e.target;
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    var v = function(id){ return document.getElementById(id).value.trim(); };
+    var lines = [
+      "Hi! I'd like to enquire about Serene Homestay.",
+      'Name: ' + v('name'),
+      'Phone: ' + v('phone'),
+      'Check-in: ' + (v('checkin') || '-'),
+      'Check-out: ' + (v('checkout') || '-'),
+      'Room: ' + v('room'),
+      'Message: ' + (v('message') || '-')
+    ];
+    window.open('https://wa.me/917338216616?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
   }
+
+  /* 3D tilt cards (mouse/trackpad only) */
+  if(finePointer && !reduceMotion){
+    document.querySelectorAll('.tilt').forEach(function(el){
+      var max = el.classList.contains('room-card') ? 6 : 10;
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.classList.add('tilting');
+        el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * max) + 'deg) rotateY(' + ((x - 0.5) * max) + 'deg) translateZ(6px)';
+        el.style.setProperty('--gx', (x * 100) + '%');
+        el.style.setProperty('--gy', (y * 100) + '%');
+      });
+      el.addEventListener('pointerleave', function(){
+        el.classList.remove('tilting');
+        el.style.transform = '';
+      });
+    });
+
+    /* Hero photo spread follows the pointer */
+    var hg = document.getElementById('heroGallery');
+    if(window.innerWidth > 800){
+      window.addEventListener('pointermove', function(e){
+        var x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+        hg.style.transform = 'rotateX(' + (-y * 5) + 'deg) rotateY(' + (x * 7) + 'deg)';
+      }, {passive:true});
+    }
+  }
+
+  /* Hero photo: 3D parallax depth on pointer and scroll */
+  var heroPhoto = document.querySelector('#heroPhoto img'), heroStage = document.getElementById('heroStage'), heroLayers = document.querySelectorAll('.hero-card, .hero-bottom');
+  if(!reduceMotion){
+    if(finePointer){
+      heroStage.addEventListener('pointermove', function(e){
+        var x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+        heroPhoto.style.setProperty('--px', (-x * 26).toFixed(1) + 'px');
+        heroPhoto.style.setProperty('--py', (-y * 16).toFixed(1) + 'px');
+        heroPhoto.style.setProperty('--ry', (x * 2.5).toFixed(2) + 'deg');
+        heroPhoto.style.setProperty('--rx', (-y * 2).toFixed(2) + 'deg');
+        heroLayers.forEach(function(l){ l.style.setProperty('--ctx', (x * 14).toFixed(1) + 'px'); l.style.setProperty('--cty', (y * 10).toFixed(1) + 'px'); });
+      });
+      heroStage.addEventListener('pointerleave', function(){
+        ['--px','--py','--rx','--ry'].forEach(function(p){ heroPhoto.style.removeProperty(p); });
+        heroLayers.forEach(function(l){ l.style.removeProperty('--ctx'); l.style.removeProperty('--cty'); });
+      });
+    }
+    var heroTick = false;
+    window.addEventListener('scroll', function(){
+      if(heroTick) return; heroTick = true;
+      requestAnimationFrame(function(){
+        var y = Math.min(window.scrollY, heroStage.offsetHeight);
+        heroPhoto.style.setProperty('--sy', (y * 0.35).toFixed(1) + 'px');
+        heroPhoto.style.setProperty('--zoom', (1.04 + y / heroStage.offsetHeight * 0.08).toFixed(3));
+        heroTick = false;
+      });
+    }, {passive:true});
+  }
+
+  /* About image parallax plates */
+  var aboutImg = document.getElementById('aboutImg');
+  if(!reduceMotion){
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var r = aboutImg.getBoundingClientRect();
+        var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        aboutImg.style.setProperty('--plx', (p * 50).toFixed(1) + 'px');
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+
+  /* 3D photo ring */
+  var stage = document.getElementById('ringStage'), ring = document.getElementById('ring');
+  var items = ring.querySelectorAll('.ring-item'), n = items.length, step = 360 / n;
+  var angle = 0, target = 0, radius = 0, dragging = false, lastX = 0, velocity = 0, hover = false, visible = false;
+  function layout(){
+    var w = items[0].offsetWidth;
+    radius = Math.round((w / 2) / Math.tan(Math.PI / n)) + 24;
+    items.forEach(function(it, i){ it.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px)'; });
+  }
+  function render(){
+    ring.style.transform = 'translateZ(' + (-radius) + 'px) rotateX(-2deg) rotateY(' + angle + 'deg)';
+    items.forEach(function(it, i){
+      var a = ((i * step + angle) % 360 + 360) % 360; if(a > 180) a -= 360;
+      var f = Math.cos(a * Math.PI / 180);
+      it.style.filter = 'brightness(' + (0.55 + 0.45 * Math.max(f, 0)).toFixed(2) + ')';
+    });
+  }
+  function frame(){
+    if(!dragging){
+      if(Math.abs(velocity) > 0.01){ target += velocity; velocity *= 0.94; }
+      else if(!hover && !reduceMotion && visible){ target -= 0.06; }
+    }
+    angle += (target - angle) * 0.12;
+    render();
+    requestAnimationFrame(frame);
+  }
+  stage.addEventListener('pointerdown', function(e){ dragging = true; lastX = e.clientX; velocity = 0; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var dx = e.clientX - lastX; lastX = e.clientX;
+    target += dx * 0.25; velocity = dx * 0.25;
+  });
+  ['pointerup','pointercancel'].forEach(function(ev){ stage.addEventListener(ev, function(){ dragging = false; }); });
+  stage.addEventListener('mouseenter', function(){ hover = true; });
+  stage.addEventListener('mouseleave', function(){ hover = false; });
+  function snap(dir){ velocity = 0; target = Math.round((target + dir * step) / step) * step; }
+  document.getElementById('ringPrev').addEventListener('click', function(){ snap(1); });
+  document.getElementById('ringNext').addEventListener('click', function(){ snap(-1); });
+  stage.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowLeft'){ snap(1); e.preventDefault(); }
+    if(e.key === 'ArrowRight'){ snap(-1); e.preventDefault(); }
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(stage);
+  } else { visible = true; }
+  window.addEventListener('resize', layout);
+  layout(); render(); requestAnimationFrame(frame);
+})();
 </script>
+
+
 
 </body>
 </html>
